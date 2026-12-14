@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Lab04-1</title>
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+    <div id="col1">
+        <p> DOM Example</p>
+    </div>
+    <div id="col2">
+        <ul id="colorlist">
+            <li>Red</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Yellow</li>
+            <li>Grey</li>
+            <li>Black</li>
+        </ul>
+        <ol id="animallist">
+            <li>Dog</li>
+            <li>Cat</li>
+        </ol>
+    </div>
+
+    <button>Change!</button>
+
+    <script>
+        function createImage(src, alt) {
+            return $("<img>", { src: src, alt: alt, width: 125 });
+        }
+
+        // Button click Event Handler (one = ทำงานครั้งเดียว หนูจะไม่ถูกเพิ่มซ้ำ)
+        $("button").one("click", function () {
+            // 1. เปลี่ยนประโยค DOM Example
+            $("#col1 p").text("My Lab04 jQuery DOM Example");
+
+            // 2. เปลี่ยนสีให้ตรงกับชื่อสี
+            $("#colorlist li").each(function () {
+                $(this).css("color", $(this).text().trim().toLowerCase());
+            });
+
+            // 3. เปลี่ยน Dog และ Cat เป็นรูป
+            $("#animallist li").eq(0).html(createImage("dog.png", "Dog"));
+            $("#animallist li").eq(1).html(createImage("cat.png", "Cat"));
+
+            // 4. เพิ่มหนูเข้าไปในลิสต์
+            $("#animallist").append($("<li>").append(createImage("rat.png", "Rat")));
+
+            $(this).prop("disabled", true);
+        });
+    </script>
+</body>
+</html>
